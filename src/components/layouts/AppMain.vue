@@ -2,24 +2,36 @@
   <div
     class="dap-page-main"
   >
-    <router-view v-slot="{ Component }">
-      <keep-alive v-if="keepAlive">
+     <BetterRouterView
+      v-slot="{ Component }"
+      :cache-by="cacheBy"
+      exact
+    >
+      <KeepAlive>
         <component :is="Component" :key="key" />
-      </keep-alive>
-      <component v-else :is="Component" :key="key" />
-    </router-view>
+      </KeepAlive>
+    </BetterRouterView>
   </div>
 </template>
 
 <script>
+import { BetterRouterView } from 'vue-router-better-view'
 export default {
   name: 'AppMain',
+  components: {BetterRouterView},
   computed: {
     key() {
       return this.$route.path
     },
     keepAlive() {
       return this.$route.meta.keepAlive !== false
+    }
+  },
+  methods: {
+    cacheBy(route) {
+      if (route.meta.keepAlive !== false) {
+        return route.fullPath
+      }
     }
   }
 }

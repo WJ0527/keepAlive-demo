@@ -28,6 +28,18 @@ const routes = [
             path: '',
             component: () => import('../views/Page2.vue'),
             meta: { keepAlive: true },
+          },
+          {
+            path: 'page3',
+            component: () => import('../components/layouts/RouteView.vue'),
+            meta: { keepAlive: true },
+            children: [
+              {
+                path: '',
+                component: () => import('../views/Page3.vue'),
+                meta: { keepAlive: true },
+              }
+            ]
           }
         ]
       }

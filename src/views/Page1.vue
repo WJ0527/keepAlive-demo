@@ -14,7 +14,13 @@ export default {
     return {
       count: 0
     }
-  }
+  },
+  created() {
+    console.log(`${this.$.uid} page1 created: ${new Date()}`)
+  },
+  unmounted() {
+    console.log(`${this.$.uid} page1 unmounted: ${new Date()}`)
+  },
 }
 </script>
 
